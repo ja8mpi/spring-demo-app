@@ -1,0 +1,27 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <title>Spring Boot CRUD</title>
+  </head>
+  <body>
+    <h1>Task List</h1>
+
+    <form action="/add" method="post">
+      <input
+        type="text"
+        name="description"
+        placeholder="Enter task..."
+        required
+      />
+      <button type="submit">Add Task</button>
+    </form>
+
+    <hr />
+
+    <ul>
+      <li th:each="task : ${tasks}">
+        <span th:text="${task.description}">Task Name</span>
+      </li>
+    </ul>
+  </body>
+</html>
