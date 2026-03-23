@@ -1,0 +1,18 @@
+<div th:fragment="selection-screen" class="min-h-screen flex flex-col items-center justify-center p-6 bg-slate-900">
+    <h1 class="text-3xl font-light text-white mb-12">Who is using the device?</h1>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div th:each="user : ${users}"
+             th:hx-post="'/auth/select/' + ${user.id}"
+             hx-target="#main-content"
+             hx-swap="innerHTML"
+             class="group cursor-pointer flex flex-col items-center transition-transform hover:scale-105">
+
+            <div class="w-32 h-32 rounded-2xl bg-gradient-to-br from-blue-500 to-purple-600
+                        flex items-center justify-center text-4xl text-white font-bold shadow-lg">
+                <span th:text="${#strings.substring(user.name, 0, 1)}">U</span>
+            </div>
+
+            <span class="mt-4 text-gray-400 group-hover:text-white" th:text="${user.name}">Name</span>
+        </div>
+    </div>
+</div>

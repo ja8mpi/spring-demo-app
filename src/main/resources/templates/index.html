@@ -1,27 +1,36 @@
 <!doctype html>
 <html xmlns:th="http://www.thymeleaf.org">
-  <head>
-    <title>Spring Boot CRUD</title>
-  </head>
-  <body>
-    <h1>Task List</h1>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.8/dist/htmx.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <title>Smart Device</title>
+</head>
+  <body class="bg-slate-900">
+    <div id="main-content">
+      <div class="min-h-screen flex flex-col items-center justify-center p-6 bg-slate-900">
+        <h1 class="text-3xl font-light text-white mb-12">Who is using the device?</h1>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div th:each="user : ${users}" class="flex flex-col items-center">
 
-    <form action="/add" method="post">
-      <input
-        type="text"
-        name="description"
-        placeholder="Enter task..."
-        required
-      />
-      <button type="submit">Add Task</button>
-    </form>
+            <form th:action="'/auth/select/' + ${user.id}" method="post">
+              <button type="submit" class="group cursor-pointer flex flex-col items-center transition-transform hover:scale-105">
 
-    <hr />
+                <div class="w-32 h-32 rounded-2xl bg-gradient-to-br from-blue-500 to-purple-600
+                            flex items-center justify-center text-4xl text-white font-bold
+                            shadow-lg group-hover:ring-4 ring-white/30 transition-all">
+                  <span th:text="${#strings.substring(user.name, 0, 1)}">U</span>
+                </div>
 
-    <ul>
-      <li th:each="task : ${tasks}">
-        <span th:text="${task.description}">Task Name</span>
-      </li>
-    </ul>
+                <span class="mt-4 text-gray-400 group-hover:text-white transition-colors"
+                      th:text="${user.name}">User Name</span>
+              </button>
+            </form>
+
+          </div>
+        </div>
+       </div>
+    </div>
   </body>
 </html>
